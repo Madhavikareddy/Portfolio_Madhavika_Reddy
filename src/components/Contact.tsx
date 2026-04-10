@@ -110,7 +110,7 @@ export default function Contact() {
                 <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
               <a
-                href="mailto:hello@madhavikareddy.com"
+                href="mailto:madhavikareddy2602@gmail.com"
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105"
                 style={{
                   border: "1px solid var(--border)",
