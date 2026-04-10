@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
 
 /*
   A fixed-position gradient orb that travels across the entire viewport
@@ -10,38 +9,6 @@ import { useEffect, useState } from "react";
 */
 
 export default function ScrollOrb() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    // Check initial dark mode state
-    const checkDarkMode = () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setIsDarkMode(isDark);
-    };
-
-    checkDarkMode();
-
-    // Listen for changes
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsDarkMode(e.matches || document.documentElement.getAttribute("data-theme") === "dark");
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    // Also watch for data-theme attribute changes
-    const observer = new MutationObserver(() => {
-      checkDarkMode();
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-      observer.disconnect();
-    };
-  }, []);
-
   const { scrollYProgress } = useScroll();
 
   // ── Vertical path: top → bottom of viewport ──
@@ -93,11 +60,6 @@ export default function ScrollOrb() {
   );
   const springShadow = useSpring(shadowScale, { stiffness: 60, damping: 20 });
 
-  // Don't render anything in dark mode
-  if (isDarkMode) {
-    return null;
-  }
-
   return (
     <>
       <motion.div
@@ -118,7 +80,8 @@ export default function ScrollOrb() {
         <div
           className="w-14 h-14 md:w-[72px] md:h-[72px] rounded-full relative"
           style={{
-            background: "linear-gradient(135deg, var(--gradient-start), var(--gradient-end), var(--accent))",
+            background:
+              "linear-gradient(135deg, var(--gradient-start), var(--gradient-end), var(--accent))",
           }}
         >
           {/* Glass highlight */}
